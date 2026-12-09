@@ -9,7 +9,7 @@ name = "mobile"
 crate-type = ["staticlib", "cdylib"]
 
 [dependencies]
-bevy_game = { path = ".." } # ToDo
+merge_game = { path = ".." }
 bevy = { version = "0.20", default-features = false, features = ["android-native-activity"] }
 
 [target."cfg(target_os = \"ios\")".dependencies]
@@ -18,10 +18,11 @@ objc2-avf-audio = { version = "0.3.0", features = [
     "AVAudioSessionTypes",
 ] }
 
+# cargo-apk development build configuration (AAB store builds use xbuild
+# through `mobile/manifest.yaml` and the release workflow).
 [package.metadata.android]
-package = "me.nikl.bevygame"  # ToDo
-apk_name = "BevyGame"  # ToDo same as GAME_OSX_APP_NAME in release workflow
-assets = "../assets"
+package = "com.ranx1d.mergegame"
+apk_name = "MergeGame"
 strip = "strip"
 resources = "../build/android/res"
 build_targets = ["aarch64-linux-android"]
@@ -31,4 +32,4 @@ target_sdk_version = 35
 
 [package.metadata.android.application]
 icon = "@mipmap/icon"
-label = "Bevy Game" # ToDo
+label = "Merge Game"
